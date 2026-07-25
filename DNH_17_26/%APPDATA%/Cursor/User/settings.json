@@ -1,8 +1,0 @@
-{
-    "window.commandCenter": true,
-    "update.mode": "none",
-    "cursor.general.disableHttp2": false,
-    "git.enableSmartCommit": true,
-    "git.confirmSync": false,
-    "workbench.activityBar.visible": false
-}
