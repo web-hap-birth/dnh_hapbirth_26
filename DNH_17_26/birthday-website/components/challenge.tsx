@@ -42,7 +42,7 @@ const QUESTIONS: Question[] = [
   },
   {
     question: "Nếu được ước một điều cho tuổi 17, em sẽ ước gì?",
-    options: ["Thi rớt để nghỉ học", "Có 1000 tỷ", "Mãi xinh đẹp và hạnh phúc", "Biến mất 1 ngày"],
+    options: ["Ngủ và ăn", "Có 1000 tỷ", "Mãi xinh đẹp và hạnh phúc", "Biến mất 1 ngày"],
     correct: 2,
     wrongHint: "Sai! Đáp án đúng là mãi xinh đẹp và hạnh phúc! Điều ước đẹp nhất!",
     funFact: "✨ Ước mãi xinh đẹp và hạnh phúc - đó mới là điều ước đẹp nhất!"
@@ -51,13 +51,13 @@ const QUESTIONS: Question[] = [
     question: "Tuổi 17 có siêu năng lực, em chọn gì?",
     options: ["Đọc được suy nghĩ người khác", "Bay được", "Cười là mọi người vui theo", "Học gì cũng nhớ"],
     correct: 2,
-    wrongHint: "Sai! Siêu năng lực của tuổi 17 phải là khiến mọi người VUI VẺ!"
+    wrongHint: "Sai! Siêu năng lực của tuổi 17 phải là VUI VẺ!"
   },
   {
-    question: "Em có xứng đáng nhận món quà này không?",
-    options: ["Không", "Có, vì tui dễ thương", "Có, vì hôm nay là sinh nhật tui!", "Có, vì tui là người tốt"],
+    question: "em có xứng đáng nhận món quà này không?",
+    options: ["Không", "Có, vì em dễ thương", "Có, vì hôm nay là sinh nhật em!", "Có, vì em là người tốt"],
     correct: 2,
-    wrongHint: "Sai! Đáp án đúng là: CÓ, vì HÔM NAY LÀ SINH NHẬT CẬU!"
+    wrongHint: "Sai! Đáp án đúng là: CÓ, vì HÔM NAY LÀ SINH NHẬT EM!"
   },
 ]
 

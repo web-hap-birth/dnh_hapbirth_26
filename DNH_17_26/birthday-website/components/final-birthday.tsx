@@ -105,7 +105,7 @@ export function FinalBirthday({ name: defaultName }: { name?: string }) {
       </div>
 
       <p className="font-display text-2xl font-bold text-foreground sm:text-3xl animate-slide-up">
-        Tuổi 17 rực rỡ, {displayName} ơi!
+         {displayName}
       </p>
 
       <p className="max-w-md text-pretty leading-relaxed text-muted-foreground animate-slide-up" style={{ animationDelay: "0.2s" }}>

@@ -3,15 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import confetti from "canvas-confetti"
-import { Sparkles, ArrowRight } from "lucide-react"
+import { Heart, Sparkles, ArrowRight } from "lucide-react"
 
 const WISH_LINES = [
-  "Gửi em gái yêu quý mến của chị,",
-  "Hôm nay là một ngày thật đặc biệt — em tròn 17 tuổi rồi! Chị thấy em lớn lên thật nhiều, vẫn xinh xắn và đáng yêu như ngày nào, và chị vô cùng tự hào khi được yêu thương em như em gái trong lòng.",
-  "Chị chúc em trong tuổi 17 này: luôn mỉm cười rạng rỡ, luôn kiên cường trước mọi thử thách, và luôn giữ trong tim sự ngây thơ, trong sáng. Hãy dám ước mơ thật lớn, dám yêu thương thật sâu và dám sống thật trọn vẹn, em nhé.",
-  "Dù mai này có ra sao, chị vẫn sẽ luôn bên em, lắng nghe em, và san sẻ cùng em. Em là món quà quý giá nhất mà cuộc đời ban tặng cho chị.",
-  "🌸💐 Và còn một điều nhỏ xinh nữa — chị có tặng em một bó hoa đáng yêu gồm cúc họa mi và hoa lan, những loài hoa tượng trương cho sự trường thọ, may mắn, niềm vui và tình yêu thương. Chị biết em rất thích hoa lan, chị hy vọng em sẽ thích nó!",
-  "Chúc em gái yêu của chị một sinh nhật thật tuyệt vời! Yêu em rất nhiều!",
+  "Gửi em  tuổi mới...,",
+  "Hôm nay là một ngày thật đặc biệt — ngày mà 17 năm trước, thế giới đã có thêm một người con gái xinh xắn, đáng yêu nhất. Cô gái bé nhỏ ngày nào giờ đã trưởng thành thật nhiều rồi.",
+  "Mong rằng ở tuổi 17 mới này, em luôn mỉm cười rạng rỡ, luôn kiên cường trước mọi thử thách, và luôn giữ trong tim sự ngây thơ, trong sáng.",
+  "Hãy dám ước mơ thật lớn, dám yêu thương thật sâu và dám sống thật trọn vẹn từng khoảnh khắc, em nhé.",
+  "Hoàn thành bài thi tốt nghiệp thật thật tốt, làm bài thật tự tin, đạt kết quả như ý muốn, hoàn thành nguyện vọng của mình và mở ra một hành trình mới thật rực rỡ phía trước.",
+  "Chúc em luôn mạnh mẽ trên con đường học tập, luôn giữ được đam mê và nhiệt huyết với những gì mình yêu thích.",
+  "Chúc em sớm gặp được những người bạn chân thành, và một ngày nào đó sẽ có người yêu thương em hết mực, trân trọng em như em xứng đáng được nhận.",
+  "Chúc em luôn khỏe mạnh, luôn được bao bọc bởi những người yêu thương, và luôn tìm thấy niềm vui trong những điều giản dị nhất của cuộc sống.",
+  "Dù mai này có ra sao, hy vọng em sẽ luôn thật hạnh phúc, thật bình yên và thật rạng rỡ. Em chính là món quà quý giá ...",
+  "Chúc em có ngày một sinh nhật thật ấm áp, thật ngọt ngào và tràn đầy yêu thương! Yêu em rất nhiều!",
 ]
 
 const PHOTOS = [
@@ -78,9 +82,9 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
     <div className="flex flex-col items-center gap-10 animate-pop-in">
       {/* Handwritten letter */}
       <div className="w-full rounded-3xl bg-card p-6 shadow-xl ring-1 ring-border sm:p-10">
-        <div className="mb-6 text-center">
+        <div className="mb-6 flex items-center justify-center gap-2">
           <span className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
-            Chúc mừng sinh nhật tuổi 17
+            hành trình tương lai
           </span>
         </div>
         <p className="whitespace-pre-wrap font-display text-lg leading-relaxed text-foreground/90 text-pretty sm:text-xl">
@@ -91,7 +95,7 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
         </p>
         {finishedTyping && (
           <p className="mt-6 text-right font-display text-lg font-bold text-primary">
-            — Yêu em gái nhiều lắm, chị của em 💕
+            —  mừng em tuổi mới
           </p>
         )}
       </div>
