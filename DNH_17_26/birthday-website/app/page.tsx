@@ -15,7 +15,6 @@ export default function Page() {
       <div className="relative z-10 mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-10 px-4 py-20">
         <section className="w-full">
           <CelebrationFlow 
-            name="Quỳnh" 
             onStepChange={setCurrentStep} 
           />
         </section>

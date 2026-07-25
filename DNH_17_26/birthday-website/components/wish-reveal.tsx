@@ -3,11 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import confetti from "canvas-confetti"
-import { Heart, Sparkles, ArrowRight } from "lucide-react"
+import { Sparkles, ArrowRight } from "lucide-react"
 
 const WISH_LINES = [
   "Gửi em gái yêu quý mến của chị,",
-  "Hôm nay là một ngày thật đặc biệt — ngày mà 17 năm trước, mẹ đã ban cho chị một người em gái xinh xắn, đáng yêu nhất quả đất. Cậu bé ngày nào giờ đã trưởng thành thật nhiều, và chị vô cùng tự hào khi được là chị của em.",
+  "Hôm nay là một ngày thật đặc biệt — em tròn 17 tuổi rồi! Chị thấy em lớn lên thật nhiều, vẫn xinh xắn và đáng yêu như ngày nào, và chị vô cùng tự hào khi được yêu thương em như em gái trong lòng.",
   "Chị chúc em trong tuổi 17 này: luôn mỉm cười rạng rỡ, luôn kiên cường trước mọi thử thách, và luôn giữ trong tim sự ngây thơ, trong sáng. Hãy dám ước mơ thật lớn, dám yêu thương thật sâu và dám sống thật trọn vẹn, em nhé.",
   "Dù mai này có ra sao, chị vẫn sẽ luôn bên em, lắng nghe em, và san sẻ cùng em. Em là món quà quý giá nhất mà cuộc đời ban tặng cho chị.",
   "🌸💐 Và còn một điều nhỏ xinh nữa — chị có tặng em một bó hoa đáng yêu gồm cúc họa mi và hoa lan, những loài hoa tượng trương cho sự trường thọ, may mắn, niềm vui và tình yêu thương. Chị biết em rất thích hoa lan, chị hy vọng em sẽ thích nó!",
@@ -78,12 +78,10 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
     <div className="flex flex-col items-center gap-10 animate-pop-in">
       {/* Handwritten letter */}
       <div className="w-full rounded-3xl bg-card p-6 shadow-xl ring-1 ring-border sm:p-10">
-        <div className="mb-6 flex items-center justify-center gap-2">
-          <Heart className="h-5 w-5 fill-accent text-accent" />
+        <div className="mb-6 text-center">
           <span className="font-display text-sm font-semibold uppercase tracking-widest text-primary">
-            Thư gửi em gái yêu
+            Chúc mừng sinh nhật tuổi 17
           </span>
-          <Heart className="h-5 w-5 fill-accent text-accent" />
         </div>
         <p className="whitespace-pre-wrap font-display text-lg leading-relaxed text-foreground/90 text-pretty sm:text-xl">
           {typed}

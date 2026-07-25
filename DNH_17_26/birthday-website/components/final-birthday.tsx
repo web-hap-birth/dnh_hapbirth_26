@@ -1,34 +1,83 @@
 "use client"
 
-import { useCallback, useEffect } from "react"
+import { useCallback, useEffect, useState } from "react"
 import confetti from "canvas-confetti"
-import { Cake, PartyPopper, Heart, Sparkles } from "lucide-react"
+import { Cake, PartyPopper, Heart, Sparkles, ArrowRight } from "lucide-react"
 import { bigCelebration, emojiBurst, starShower } from "@/lib/confetti-effects"
 
-export function FinalBirthday({ name }: { name?: string }) {
+export function FinalBirthday({ name: defaultName }: { name?: string }) {
+  const [inputName, setInputName] = useState(defaultName ?? "")
+  const [displayName, setDisplayName] = useState<string | null>(null)
+
   const burst = useCallback(() => {
     const colors = ["#4cc9f0", "#ffd166", "#90e0ef", "#ff8fab", "#80ed99"]
     confetti({ particleCount: 90, spread: 80, origin: { x: 0.2, y: 0.5 }, colors })
     confetti({ particleCount: 90, spread: 80, origin: { x: 0.8, y: 0.5 }, colors })
   }, [])
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const trimmed = inputName.trim()
+    if (!trimmed) return
+    setDisplayName(trimmed)
+  }
+
   useEffect(() => {
-    // Start with a big celebration
+    if (!displayName) return
+
     const t = setTimeout(() => {
       bigCelebration()
       setTimeout(starShower, 1500)
     }, 300)
-    
-    // Continuous celebration
+
     const interval = setInterval(() => {
       bigCelebration()
     }, 4000)
-    
+
     return () => {
       clearTimeout(t)
       clearInterval(interval)
     }
-  }, [])
+  }, [displayName])
+
+  if (!displayName) {
+    return (
+      <div className="flex flex-col items-center gap-6 text-center animate-pop-in">
+        <span className="flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-accent-foreground shadow">
+          <PartyPopper className="h-4 w-4" />
+          Bước cuối cùng
+        </span>
+
+        <h1 className="font-display text-3xl font-extrabold leading-tight text-foreground text-balance sm:text-4xl">
+          Em tên gì nào?
+        </h1>
+
+        <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
+          Nhập tên của em để chị gọi tên em trong lời chúc sinh nhật nhé!
+        </p>
+
+        <form onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-4">
+          <input
+            type="text"
+            value={inputName}
+            onChange={(e) => setInputName(e.target.value)}
+            placeholder="Nhập tên của em..."
+            autoFocus
+            className="w-full rounded-2xl border-2 border-border bg-card px-5 py-4 text-center font-display text-xl font-semibold text-foreground shadow-md outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+          />
+          <button
+            type="submit"
+            disabled={!inputName.trim()}
+            className="group flex items-center justify-center gap-3 rounded-full bg-primary px-8 py-4 font-display text-lg font-bold text-primary-foreground shadow-xl transition hover:scale-105 disabled:opacity-50 disabled:hover:scale-100"
+          >
+            <Sparkles className="h-5 w-5 animate-wiggle" />
+            Tiếp tục nhé!
+            <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+          </button>
+        </form>
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col items-center gap-6 text-center animate-pop-in">
@@ -56,11 +105,11 @@ export function FinalBirthday({ name }: { name?: string }) {
       </div>
 
       <p className="font-display text-2xl font-bold text-foreground sm:text-3xl animate-slide-up">
-        Tuổi 17 rực rỡ{name?.trim() ? `, ${name} ơi` : ""}!
+        Tuổi 17 rực rỡ, {displayName} ơi!
       </p>
 
       <p className="max-w-md text-pretty leading-relaxed text-muted-foreground animate-slide-up" style={{ animationDelay: "0.2s" }}>
-        Mong rằng tuổi mới sẽ mang đến thật nhiều niềm vui, sức khỏe và những
+        Chị mong tuổi mới sẽ mang đến em thật nhiều niềm vui, sức khỏe và những
         ước mơ thành hiện thực. Mãi giữ nụ cười rạng rỡ ấy nhé!
       </p>
 
