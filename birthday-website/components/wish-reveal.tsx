@@ -1,9 +1,8 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import Image from "next/image"
 import confetti from "canvas-confetti"
-import { Heart, Sparkles, ArrowRight } from "lucide-react"
+import { Sparkles, ArrowRight } from "lucide-react"
 
 const WISH_LINES = [
   "Gửi em  tuổi mới...,",
@@ -16,13 +15,6 @@ const WISH_LINES = [
   "Chúc em luôn khỏe mạnh, luôn được bao bọc bởi những người yêu thương, và luôn tìm thấy niềm vui trong những điều giản dị nhất của cuộc sống.",
   "Dù mai này có ra sao, hy vọng em sẽ luôn thật hạnh phúc, thật bình yên và thật rạng rỡ. Em chính là món quà quý giá ...",
   "Chúc em có ngày một sinh nhật thật ấm áp, thật ngọt ngào và tràn đầy yêu thương! Yêu em rất nhiều!",
-]
-
-const PHOTOS = [
-  { src: "/photos/balloons-sky.png", caption: "Bay cao như những ước mơ", rotate: "-4deg" },
-  { src: "/photos/birthday-cake.png", caption: "Ngọt ngào tuổi 17", rotate: "3deg" },
-  { src: "/photos/gift-flowers.png", caption: "Một chút bất ngờ nhỏ", rotate: "-2deg" },
-  { src: "/photos/sparklers.png", caption: "Lung linh và rực rỡ", rotate: "4deg" },
 ]
 
 const FULL_TEXT = WISH_LINES.join("\n\n")
@@ -100,50 +92,6 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
         )}
       </div>
 
-      {/* Photo album */}
-      <div className="w-full">
-        <h2 className="mb-6 text-center font-display text-2xl font-bold text-foreground">
-          Album kỷ niệm
-        </h2>
-        <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
-          {PHOTOS.map((photo, i) => (
-            <div
-              key={photo.src}
-              className="animate-slide-up"
-              style={{ animationDelay: `${i * 0.15}s` }}
-            >
-              <figure
-                className="group relative rounded-2xl bg-card p-3 pb-5 shadow-lg ring-1 ring-border transition-all duration-300 hover:scale-105 hover:rotate-0 hover:shadow-2xl hover:ring-primary"
-                style={{ transform: `rotate(${photo.rotate})` }}
-              >
-                {/* Decorative corner */}
-                <div className="absolute -left-1 -top-1 h-4 w-4 rounded-tl-xl border-l-2 border-t-2 border-primary/50" />
-                <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-br-xl border-b-2 border-r-2 border-primary/50" />
-                
-                <div className="relative aspect-square w-full overflow-hidden rounded-lg">
-                  <Image
-                    src={photo.src || "/placeholder.svg"}
-                    alt={photo.caption}
-                    fill
-                    sizes="(max-width: 768px) 45vw, 22vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  {/* Overlay on hover */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                </div>
-                <figcaption className="mt-3 text-center font-display text-sm text-muted-foreground transition-colors group-hover:text-foreground">
-                  {photo.caption}
-                </figcaption>
-                {/* Sparkle effect */}
-                <div className="absolute right-2 top-2 animate-sparkle opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <Sparkles className="h-5 w-5 text-secondary" />
-                </div>
-              </figure>
-            </div>
-          ))}
-        </div>
-      </div>
-
       <div className="flex flex-col items-center gap-3 sm:flex-row">
         <button
           type="button"
@@ -159,7 +107,7 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
             onClick={onComplete}
             className="group flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-md transition hover:scale-105"
           >
-            Xem điều cuối cùng
+            Làm thử thách vui
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </button>
         )}

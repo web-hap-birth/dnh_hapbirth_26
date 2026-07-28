@@ -12,7 +12,11 @@ export default function Page() {
     <main className="relative min-h-screen overflow-hidden">
       <MusicPlayer />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-10 px-4 py-20">
+      <div
+        className={`relative z-10 mx-auto flex min-h-screen flex-col items-center justify-center gap-10 px-4 py-20 ${
+          currentStep === "gallery" ? "max-w-5xl" : "max-w-2xl"
+        }`}
+      >
         <section className="w-full">
           <CelebrationFlow 
             onStepChange={setCurrentStep} 

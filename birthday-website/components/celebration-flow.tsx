@@ -4,11 +4,12 @@ import { useState } from "react"
 import { WelcomeIntro } from "@/components/welcome-intro"
 import { Challenge } from "@/components/challenge"
 import { WishReveal } from "@/components/wish-reveal"
+import { PhotoGallery } from "@/components/photo-gallery"
 import { FinalBirthday } from "@/components/final-birthday"
 import { FunQA } from "@/components/fun-qa"
 import { GuessGift } from "@/components/guess-gift"
 
-export type Step = "welcome" | "qa" | "guess" | "wish" | "challenge" | "final"
+export type Step = "welcome" | "qa" | "guess" | "wish" | "gallery" | "challenge" | "final"
 
 interface CelebrationFlowProps {
   name?: string
@@ -40,7 +41,11 @@ export function CelebrationFlow({ name, onStepChange }: CelebrationFlowProps) {
   }
 
   if (step === "challenge") {
-    return <Challenge onComplete={() => handleStepChange("final")} />
+    return <Challenge onComplete={() => handleStepChange("gallery")} />
+  }
+
+  if (step === "gallery") {
+    return <PhotoGallery onComplete={() => handleStepChange("final")} />
   }
 
   return <FinalBirthday name={name} />

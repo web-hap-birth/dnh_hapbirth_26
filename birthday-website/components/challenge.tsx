@@ -256,7 +256,7 @@ export function Challenge({ onComplete }: { onComplete: () => void }) {
             {step + 1 >= total ? (
               <>
                 <Trophy className="h-5 w-5" />
-                Nhận quà thôi!
+                Xem album kỷ niệm
               </>
             ) : (
               <>
