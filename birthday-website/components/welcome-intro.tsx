@@ -1,12 +1,25 @@
 "use client"
 
-import { Sparkles, ArrowRight } from "lucide-react"
+import { Sparkles, ArrowRight, ArrowLeft } from "lucide-react"
 
-export function WelcomeIntro({ onStart }: { onStart: () => void }) {
+interface WelcomeIntroProps {
+  onStart: () => void
+  onBack?: () => void
+}
+
+export function WelcomeIntro({ onStart, onBack }: WelcomeIntroProps) {
   return (
-    <div className="flex flex-col items-center gap-8 text-center animate-pop-in">
+    <div className="relative flex flex-col items-center gap-8 text-center animate-pop-in">
+      {onBack && (
+        <button
+          onClick={onBack}
+          className="absolute left-4 top-4 rounded-full border border-primary/30 bg-background/80 px-3 py-1.5 text-xs font-semibold text-primary backdrop-blur-sm transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
+        >
+          ← Back
+        </button>
+      )}
+
       <div className="flex flex-col items-center gap-3">
-        <Sparkles className="h-12 w-12 text-secondary animate-wiggle" />
         <h1 className="font-display text-4xl font-extrabold leading-tight text-foreground text-balance sm:text-5xl">
           Chào mừng đến với
           <br />

@@ -1,8 +1,8 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import confetti from "canvas-confetti"
 import { Flower2, Sparkles, ArrowRight, Heart } from "lucide-react"
+import { emojiBurst } from "@/lib/confetti-effects"
 
 type Flower = {
   name: string
@@ -78,12 +78,7 @@ export function FlowerMeaning({ onComplete }: { onComplete: () => void }) {
 
   useEffect(() => {
     if (!hasAnimated) {
-      confetti({
-        particleCount: 50,
-        spread: 60,
-        origin: { y: 0.6 },
-        colors: ["#ff85a1", "#ffd166", "#9d4edd", "#ff6b9d"],
-      })
+      emojiBurst()
       setHasAnimated(true)
     }
   }, [hasAnimated])
@@ -96,12 +91,7 @@ export function FlowerMeaning({ onComplete }: { onComplete: () => void }) {
         setCurrentIndex(currentIndex + 1)
       }, 300)
     } else {
-      confetti({
-        particleCount: 150,
-        spread: 100,
-        origin: { y: 0.6 },
-        colors: ["#ff85a1", "#ffd166", "#9d4edd", "#ff6b9d", "#4cc9f0"],
-      })
+      emojiBurst()
       onComplete()
     }
   }
@@ -186,7 +176,6 @@ export function FlowerMeaning({ onComplete }: { onComplete: () => void }) {
             <Flower2 className="h-20 w-20" style={{ color: currentFlower.color }} />
           </div>
           <div className="absolute -bottom-4 -left-4 opacity-30">
-            <Sparkles className="h-16 w-16" style={{ color: currentFlower.color }} />
           </div>
         </div>
       </div>

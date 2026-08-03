@@ -1,11 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import confetti from "canvas-confetti"
-import { Gift, PartyPopper, RotateCcw } from "lucide-react"
+import { Gift, PartyPopper, RotateCcw, ArrowLeft, ArrowRight } from "lucide-react"
+import { emojiBurst } from "@/lib/confetti-effects"
 
 interface GuessGiftProps {
   onComplete: () => void
+  onBack?: () => void
+  onNext?: () => void
 }
 
 const OPTIONS = [
@@ -15,19 +17,14 @@ const OPTIONS = [
   { id: 4, label: "🎁 Quà bí mật", emoji: "🎁" },
 ]
 
-export function GuessGift({ onComplete }: GuessGiftProps) {
+export function GuessGift({ onComplete, onBack, onNext }: GuessGiftProps) {
   const [selected, setSelected] = useState<number | null>(null)
   const [showResult, setShowResult] = useState(false)
 
   const handleGuess = () => {
     if (selected === null) return
 
-    confetti({
-      particleCount: 80,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ["#ff85a1", "#ffd166", "#9d4edd"],
-    })
+    emojiBurst()
     setShowResult(true)
   }
 
@@ -38,7 +35,40 @@ export function GuessGift({ onComplete }: GuessGiftProps) {
   const correctAnswer = 4 // Quà bí mật
 
   return (
-    <div className="flex min-h-[80vh] flex-col items-center justify-center px-4">
+    <div className="relative">
+      {/* Back and Next buttons */}
+      <div className="absolute -top-2 left-0 right-0 z-50 flex justify-between px-4">
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1 rounded-full border border-primary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-primary backdrop-blur-sm shadow-md transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            ← Back
+          </button>
+        )}
+        {onNext && (
+          <button
+            onClick={() => {
+              emojiBurst()
+              onNext()
+            }}
+            className="flex items-center gap-1 rounded-full border border-secondary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-secondary backdrop-blur-sm shadow-md transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
+          >
+            Next →
+          </button>
+        )}
+      </div>
+
+    <div className="relative flex min-h-[80vh] flex-col items-center justify-center px-4">
+      {onBack && !onNext && (
+        <button
+          onClick={onBack}
+          className="absolute left-4 top-4 rounded-full border border-primary/30 bg-background/80 px-3 py-1.5 text-xs font-semibold text-primary backdrop-blur-sm transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
+        >
+          ← Back
+        </button>
+      )}
+
       <div className="w-full max-w-md text-center">
         {/* Header */}
         <div className="mb-8 animate-bounce-in">
@@ -110,6 +140,7 @@ export function GuessGift({ onComplete }: GuessGiftProps) {
           </div>
         )}
       </div>
+    </div>
     </div>
   )
 }

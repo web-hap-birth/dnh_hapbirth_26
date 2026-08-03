@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import confetti from "canvas-confetti"
 import { Heart, Sparkles, ArrowRight } from "lucide-react"
+import { emojiBurst } from "@/lib/confetti-effects"
 
 const WISH_LINES = [
   "Gửi em  tuổi mới...,",
@@ -28,8 +28,7 @@ const PHOTOS = [
 const FULL_TEXT = WISH_LINES.join("\n\n")
 
 function celebrate() {
-  const colors = ["#4cc9f0", "#ffd166", "#90e0ef", "#ff8fab", "#80ed99"]
-  confetti({ particleCount: 130, spread: 100, origin: { y: 0.6 }, colors })
+  emojiBurst()
 }
 
 export function WishReveal({ name, onComplete }: { name?: string; onComplete?: () => void }) {
@@ -150,7 +149,6 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
           onClick={celebrate}
           className="flex items-center gap-2 rounded-full bg-secondary px-6 py-3 font-semibold text-secondary-foreground shadow-md transition hover:scale-105"
         >
-          <Sparkles className="h-4 w-4" />
           Bắn pháo giấy nào!
         </button>
         {onComplete && (

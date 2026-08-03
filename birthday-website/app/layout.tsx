@@ -43,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="vi" className={`${geistSans.variable} ${geistMono.variable} ${baloo.variable} bg-background`}>
+    <html lang="vi" className={`${geistSans.variable} ${geistMono.variable} ${baloo.variable} bg-background`} suppressHydrationWarning>
       <body className="font-sans antialiased bg-background">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

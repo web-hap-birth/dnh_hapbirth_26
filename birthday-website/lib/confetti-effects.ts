@@ -118,34 +118,67 @@ export function bigCelebration() {
   }, 250)
 }
 
-// Emoji confetti
+// Emoji confetti (bắn emoji thật bay lên)
 export function emojiBurst() {
-  const emojis = ["🎉", "🎊", "🎈", "🎁", "✨", "💖", "🌟"]
-  const canvas = document.createElement("canvas")
-  canvas.width = 100
-  canvas.height = 100
-  const ctx = canvas.getContext("2d")
-  if (!ctx) return
+  const emojis = [
+    "🎉", "🎊", "🎈", "🎁", "✨", "💖", "🌟", "🎀", "💫", "🥳",
+    // Động vật
+    "🐢", "🐰", "🦊", "🐻", "🐼", "🐨", "🐯", "🦁", "🐮", "🐷",
+    "🐸", "🐵", "🐔", "🐧", "🐦", "🦋", "🐝", "🐞", "🦄", "🐙",
+    "🦩", "🦜", "🐳", "🦈", "🐠", "🦩", "🦢"
+  ]
+
+  const createEmojiParticle = (emoji: string) => {
+    const particle = document.createElement("div")
+    particle.textContent = emoji
+    particle.style.cssText = `
+      position: fixed;
+      font-size: ${24 + Math.random() * 24}px;
+      pointer-events: none;
+      z-index: 9999;
+      left: ${20 + Math.random() * 60}vw;
+      top: ${40 + Math.random() * 20}vh;
+      animation: emojiFloat${Math.floor(Math.random() * 5)} ${1.5 + Math.random()}s ease-out forwards;
+    `
+    document.body.appendChild(particle)
+    setTimeout(() => particle.remove(), 2500)
+  }
+
+  // Inject keyframes
+  if (!document.getElementById("emoji-styles")) {
+    const style = document.createElement("style")
+    style.id = "emoji-styles"
+    style.textContent = `
+      @keyframes emojiFloat0 {
+        0% { transform: translateY(0) rotate(0deg) scale(0); opacity: 0; }
+        20% { transform: translateY(-20px) rotate(-10deg) scale(1.2); opacity: 1; }
+        100% { transform: translateY(-300px) rotate(30deg) scale(0.5); opacity: 0; }
+      }
+      @keyframes emojiFloat1 {
+        0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0); opacity: 0; }
+        20% { transform: translateY(-30px) translateX(20px) rotate(15deg) scale(1.3); opacity: 1; }
+        100% { transform: translateY(-350px) translateX(-80px) rotate(-30deg) scale(0.4); opacity: 0; }
+      }
+      @keyframes emojiFloat2 {
+        0% { transform: translateY(0) scale(0); opacity: 0; }
+        30% { transform: translateY(-50px) scale(1.4); opacity: 1; }
+        100% { transform: translateY(-400px) scale(0.3); opacity: 0; }
+      }
+      @keyframes emojiFloat3 {
+        0% { transform: translateY(0) rotate(0deg) scale(0); opacity: 0; }
+        15% { transform: translateY(-10px) rotate(-20deg) scale(1.5); opacity: 1; }
+        100% { transform: translateY(-450px) rotate(45deg) scale(0.3); opacity: 0; }
+      }
+      @keyframes emojiFloat4 {
+        0% { transform: translateY(0) translateX(0) scale(0); opacity: 0; }
+        25% { transform: translateY(-40px) translateX(-30px) scale(1.2); opacity: 1; }
+        100% { transform: translateY(-500px) translateX(100px) rotate(-50deg) scale(0.4); opacity: 0; }
+      }
+    `
+    document.head.appendChild(style)
+  }
 
   emojis.forEach((emoji, i) => {
-    ctx.clearRect(0, 0, 100, 100)
-    ctx.font = "60px Arial"
-    ctx.textAlign = "center"
-    ctx.textBaseline = "middle"
-    ctx.fillText(emoji, 50, 50)
-
-    const imageData = ctx.getImageData(0, 0, 100, 100)
-    confetti({
-      particleCount: 20,
-      spread: 60,
-      origin: {
-        x: 0.2 + (i * 0.1),
-        y: 0.4 + (Math.random() * 0.2)
-      },
-      colors: ["#ff6b9d", "#ffd166", "#4cc9f0"],
-      shapes: [imageData as unknown as HTMLImageElement],
-      scalar: 1.5,
-      ticks: 200,
-    })
+    setTimeout(() => createEmojiParticle(emoji), i * 50)
   })
 }

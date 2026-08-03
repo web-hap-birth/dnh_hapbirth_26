@@ -1,8 +1,8 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import confetti from "canvas-confetti"
 import { Wind, Sparkles } from "lucide-react"
+import { emojiBurst } from "@/lib/confetti-effects"
 
 const CANDLE_COUNT = 17
 
@@ -16,12 +16,7 @@ export function CandleIntro({ onComplete }: { onComplete: () => void }) {
 
   const finish = useCallback(() => {
     setDone(true)
-    confetti({
-      particleCount: 160,
-      spread: 110,
-      origin: { y: 0.4 },
-      colors: ["#4cc9f0", "#ffd166", "#90e0ef", "#ff8fab", "#80ed99"],
-    })
+    emojiBurst()
     const t = setTimeout(onComplete, 1400)
     return () => clearTimeout(t)
   }, [onComplete])
@@ -100,11 +95,9 @@ export function CandleIntro({ onComplete }: { onComplete: () => void }) {
 
       {/* Decorative elements */}
       <div className="flex items-center gap-4">
-        <Sparkles className="h-5 w-5 text-secondary animate-wiggle" />
         <span className="text-sm text-muted-foreground">
           {lit.filter((l) => l).length} / {CANDLE_COUNT} ngọn nến đang cháy
         </span>
-        <Sparkles className="h-5 w-5 text-secondary animate-wiggle" style={{ animationDelay: "0.5s" }} />
       </div>
     </div>
   )

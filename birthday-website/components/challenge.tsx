@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import confetti from "canvas-confetti"
-import { Heart, Sparkles, Lock, ArrowRight, RotateCcw, PartyPopper, Trophy, Zap } from "lucide-react"
+import { Heart, Sparkles, Lock, ArrowRight, RotateCcw, PartyPopper, Trophy, Zap, ArrowLeft } from "lucide-react"
+import { emojiBurst } from "@/lib/confetti-effects"
 
 type Question = {
   question: string
@@ -15,62 +15,127 @@ type Question = {
 const QUESTIONS: Question[] = [
   {
     question: "Nếu tuổi 17 là một món ăn, nó sẽ là gì?",
-    options: ["Cơm rang trứng", "Thập cẩm đầy topping", "Mì gói", "Salad rau muống"],
+    options: [
+      "Cơm rang trứng",
+      "Thập cẩm đầy topping",
+      "Mì gói",
+      "Salad rau muống"
+    ],
     correct: 1,
     wrongHint: "Sai rồi! Tuổi 17 phải là món thập cẩm đầy topping, đủ màu sắc như cuộc sống tuổi này!",
-    funFact: "🎉 Đúng rồi! Tuổi 17 như một đĩa thập cẩm - có tất cả mọi thứ ngon nhất!"
+    funFact: "🍲 Chính xác! Tuổi 17 là phiên bản 'full topping' của thanh xuân."
   },
+
   {
-    question: "Tính cách của tuổi 17 là gì nếu là một con vật?",
-    options: ["Con mèo ngủ 20 tiếng", "Con sóc năng động", "Con gấu trúc hiếm", "Con cá vàng quên nhanh"],
+    question: "Điều đầu tiên cần làm trong ngày sinh nhật là gì?",
+    options: [
+      "Ngủ tiếp",
+      "Ăn bánh kem",
+      "Nhận thật nhiều lời chúc",
+      "Đi học như bình thường"
+    ],
     correct: 2,
-    wrongHint: "Sai bét! Tuổi 17 đặc biệt như gấu trúc vậy - hiếm có và đáng yêu!",
-    funFact: "🐼 Đúng vậy! Tuổi 17 đặc biệt và hiếm có như gấu trúc vậy!"
+    wrongHint: "Sai rồi! Sinh nhật là phải nhận thật nhiều lời chúc trước chứ!",
+    funFact: "🎂 Mong hôm nay em sẽ nhận được thật nhiều điều tốt đẹp!"
   },
+
   {
-    question: "Nếu tuổi 17 là một bài hát, nó sẽ là?",
-    options: ["Nhạc buồn thiu thiu", " EDM xập xình", "Ballad tình cảm", "Nhạc thiếu nhi"],
-    correct: 1,
-    wrongHint: "Sai! Tuổi 17 phải là EDM xập xình, bùng nổ năng lượng!",
-    funFact: "🎧 Đúng rồi! Tuổi 17 phải xập xình như EDM vậy - bùng nổ năng lượng!"
+    question: "Nếu hôm nay được quyền lười một ngày thì em sẽ?",
+    options: [
+      "Ngủ cả ngày",
+      "Ăn cả ngày",
+      "Đi chơi cả ngày",
+      "Vẫn cười thật tươi"
+    ],
+    correct: 3,
+    wrongHint: "Sai! Dù làm gì thì nụ cười hôm nay vẫn là quan trọng nhất!",
+    funFact: "😊 Nụ cười của nhân vật chính luôn là đẹp nhất!"
   },
+
   {
-    question: "Điều không thể thiếu trong sinh nhật tuổi 17?",
-    options: ["Bánh kem", "Pháo hoa", "Cả hai luôn!", "Chỉ một lời chúc từ tim"],
+    question: "Tuổi 17 hợp với màu gì nhất?",
+    options: [
+      "Màu hồng hạnh phúc",
+      "Màu xanh hy vọng",
+      "Màu vàng rực rỡ",
+      "Tất cả đều hợp"
+    ],
+    correct: 3,
+    wrongHint: "Sai rồi! Tuổi 17 rực rỡ nên màu nào cũng hợp!",
+    funFact: "🌈 Mong tuổi 17 của em sẽ đầy màu sắc."
+  },
+
+  {
+    question: "Nếu được nhận một 'buff' cho tuổi 17 thì chọn gì?",
+    options: [
+      "+100 May mắn",
+      "+100 Sức khỏe",
+      "+100 Hạnh phúc",
+      "Nhận tất cả"
+    ],
+    correct: 3,
+    wrongHint: "Sai! Sinh nhật thì phải nhận full buff chứ!",
+    funFact: "✨ Chúc em nhận đủ may mắn, sức khỏe và hạnh phúc!"
+  },
+
+  {
+    question: "Điều khiến chiếc bánh sinh nhật ngon hơn là gì?",
+    options: [
+      "Nhiều kem",
+      "Nhiều nến",
+      "Ăn cùng người thân và bạn bè",
+      "Bánh thật to"
+    ],
     correct: 2,
-    wrongHint: "Sai rồi! Phải là CẢ HAI chứ! Bánh kem VÀ pháo hoa mới đủ xịn!"
+    wrongHint: "Sai rồi! Điều tuyệt nhất là được ăn cùng những người mình yêu quý.",
+    funFact: "🎉 Kỷ niệm đẹp luôn ngon hơn cả bánh kem."
   },
+
   {
-    question: "Nếu được ước một điều cho tuổi 17, em sẽ ước gì?",
-    options: ["Ngủ và ăn", "Có 1000 tỷ", "Mãi xinh đẹp và hạnh phúc", "Biến mất 1 ngày"],
+    question: "Theo em, hôm nay ai là nhân vật chính?",
+    options: [
+      "ChatGPT",
+      "Người tặng quà",
+      "Em ❤️",
+      "Chiếc bánh kem"
+    ],
     correct: 2,
-    wrongHint: "Sai! Đáp án đúng là mãi xinh đẹp và hạnh phúc! Điều ước đẹp nhất!",
-    funFact: "✨ Ước mãi xinh đẹp và hạnh phúc - đó mới là điều ước đẹp nhất!"
+    wrongHint: "Sai rồi! Hôm nay spotlight thuộc về em!",
+    funFact: "👑 Chính xác! Hôm nay em là nhân vật chính."
   },
+
   {
-    question: "Tuổi 17 có siêu năng lực, em chọn gì?",
-    options: ["Đọc được suy nghĩ người khác", "Bay được", "Cười là mọi người vui theo", "Học gì cũng nhớ"],
-    correct: 2,
-    wrongHint: "Sai! Siêu năng lực của tuổi 17 phải là VUI VẺ!"
+    question: "Câu chúc nào dành cho tuổi 17 là tuyệt nhất?",
+    options: [
+      "Luôn vui vẻ",
+      "Luôn mạnh khỏe",
+      "Ước mơ đều thành hiện thực",
+      "Tất cả những điều trên"
+    ],
+    correct: 3,
+    wrongHint: "Sai rồi! Tất nhiên là phải có tất cả!",
+    funFact: "💖 Chúc em tuổi 17 luôn vui vẻ, mạnh khỏe và mọi điều mong muốn đều thành hiện thực!"
   },
+
   {
-    question: "em có xứng đáng nhận món quà này không?",
-    options: ["Không", "Có, vì em dễ thương", "Có, vì hôm nay là sinh nhật em!", "Có, vì em là người tốt"],
+    question: "Em có xứng đáng nhận món quà bí mật phía sau không?",
+    options: [
+      "Không",
+      "Có, vì em dễ thương",
+      "Có, vì hôm nay là sinh nhật em",
+      "Có, vì em là người tuyệt vời"
+    ],
     correct: 2,
-    wrongHint: "Sai! Đáp án đúng là: CÓ, vì HÔM NAY LÀ SINH NHẬT EM!"
-  },
-]
+    wrongHint: "Sai rồi! Chỉ cần hôm nay là sinh nhật em thì đã xứng đáng rồi!",
+    funFact: "🎁 Chúc mừng! Món quà phía sau chính là dành cho em."
+  }
+];
 
 function bigCheer() {
-  confetti({
-    particleCount: 80,
-    spread: 90,
-    origin: { y: 0.5 },
-    colors: ["#ff5fa2", "#ffd166", "#4cc9f0", "#80ed99", "#c77dff"],
-  })
+  emojiBurst()
 }
 
-export function Challenge({ onComplete }: { onComplete: () => void }) {
+export function Challenge({ onComplete, onBack, onNext }: { onComplete: () => void; onBack?: () => void; onNext?: () => void }) {
   const [step, setStep] = useState(0)
   const [selected, setSelected] = useState<number | null>(null)
   const [wrong, setWrong] = useState(false)
@@ -127,7 +192,32 @@ export function Challenge({ onComplete }: { onComplete: () => void }) {
   }
 
   return (
+    <div className="relative">
+      {/* Back and Next buttons */}
+      <div className="absolute -top-2 left-0 right-0 z-50 flex justify-between px-4">
+        {onBack && (
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1 rounded-full border border-primary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-primary backdrop-blur-sm shadow-md transition hover:border-primary hover:bg-primary hover:text-primary-foreground"
+          >
+            ← Back
+          </button>
+        )}
+        {onNext && (
+          <button
+            onClick={() => {
+              bigCheer()
+              onNext()
+            }}
+            className="flex items-center gap-1 rounded-full border border-secondary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-secondary backdrop-blur-sm shadow-md transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
+          >
+            Next →
+          </button>
+        )}
+      </div>
+
     <div className="relative w-full animate-pop-in overflow-hidden rounded-3xl bg-gradient-to-br from-card via-card to-accent/10 p-6 shadow-2xl ring-2 ring-primary/20 sm:p-8">
+
       {/* Decorative background */}
       <div className="pointer-events-none absolute -right-10 -top-10 opacity-20">
         <Sparkles className="h-40 w-40 text-primary" />
@@ -247,6 +337,17 @@ export function Challenge({ onComplete }: { onComplete: () => void }) {
           </div>
         )}
 
+        {/* Skip button */}
+        {selected === null && step < total - 1 && (
+          <button
+            type="button"
+            onClick={goToNext}
+            className="mt-2 flex w-full items-center justify-center gap-2 rounded-full border-2 border-border bg-card px-6 py-3 font-semibold text-muted-foreground shadow transition hover:scale-[1.02] hover:border-primary hover:text-primary"
+          >
+            Bỏ qua câu này
+          </button>
+        )}
+
         {selected === q.correct && !showFunFact && (
           <button
             type="button"
@@ -256,7 +357,7 @@ export function Challenge({ onComplete }: { onComplete: () => void }) {
             {step + 1 >= total ? (
               <>
                 <Trophy className="h-5 w-5" />
-                Nhận quà thôi!
+                Xem album kỷ niệm!
               </>
             ) : (
               <>
@@ -267,6 +368,7 @@ export function Challenge({ onComplete }: { onComplete: () => void }) {
           </button>
         )}
       </div>
+    </div>
     </div>
   )
 }
