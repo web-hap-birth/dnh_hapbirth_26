@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Gift, PartyPopper, RotateCcw, ArrowLeft, ArrowRight } from "lucide-react"
-import { emojiBurst } from "@/lib/confetti-effects"
 
 interface GuessGiftProps {
   onComplete: () => void
@@ -24,7 +23,6 @@ export function GuessGift({ onComplete, onBack, onNext }: GuessGiftProps) {
   const handleGuess = () => {
     if (selected === null) return
 
-    emojiBurst()
     setShowResult(true)
   }
 
@@ -49,7 +47,6 @@ export function GuessGift({ onComplete, onBack, onNext }: GuessGiftProps) {
         {onNext && (
           <button
             onClick={() => {
-              emojiBurst()
               onNext()
             }}
             className="flex items-center gap-1 rounded-full border border-secondary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-secondary backdrop-blur-sm shadow-md transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"

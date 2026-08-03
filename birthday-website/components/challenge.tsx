@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Heart, Sparkles, Lock, ArrowRight, RotateCcw, PartyPopper, Trophy, Zap, ArrowLeft } from "lucide-react"
-import { emojiBurst } from "@/lib/confetti-effects"
 
 type Question = {
   question: string
@@ -132,7 +131,7 @@ const QUESTIONS: Question[] = [
 ];
 
 function bigCheer() {
-  emojiBurst()
+  // Không bắn emoji ở đây
 }
 
 export function Challenge({ onComplete, onBack, onNext }: { onComplete: () => void; onBack?: () => void; onNext?: () => void }) {

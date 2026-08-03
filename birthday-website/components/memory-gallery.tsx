@@ -4,14 +4,9 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Images, Sparkles, ArrowRight, ChevronLeft, ChevronRight, ArrowLeft } from "lucide-react"
 import { memoryFlashcard, memoryPhotos } from "@/data/memory-photos"
-import { emojiBurst } from "@/lib/confetti-effects"
 
 const SLIDE_MS = 3200
 const FADE_MS = 450
-
-function cheer() {
-  emojiBurst()
-}
 
 export function MemoryGallery({ onComplete, onBack, onNext }: { onComplete: () => void; onBack?: () => void; onNext?: () => void }) {
   const [phase, setPhase] = useState<"slideshow" | "flashcard">("slideshow")
@@ -29,7 +24,6 @@ export function MemoryGallery({ onComplete, onBack, onNext }: { onComplete: () =
         setIndex((i) => {
           const next = i + 1
           if (next >= photos.length) {
-            cheer()
             setPhase("flashcard")
             setIndex(0)
             return 0
@@ -71,7 +65,6 @@ export function MemoryGallery({ onComplete, onBack, onNext }: { onComplete: () =
   }
 
   function skipToFlashcard() {
-    cheer()
     setIndex(0)
     setFadeIn(true)
     setPhase("flashcard")
@@ -93,7 +86,6 @@ export function MemoryGallery({ onComplete, onBack, onNext }: { onComplete: () =
           {onNext && (
             <button
               onClick={() => {
-                cheer()
                 onNext()
               }}
               className="flex items-center gap-1 rounded-full border border-secondary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-secondary backdrop-blur-sm shadow-md transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
@@ -170,7 +162,6 @@ export function MemoryGallery({ onComplete, onBack, onNext }: { onComplete: () =
         {onNext && (
           <button
             onClick={() => {
-              cheer()
               onNext()
             }}
             className="flex items-center gap-1 rounded-full border border-secondary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-secondary backdrop-blur-sm shadow-md transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"

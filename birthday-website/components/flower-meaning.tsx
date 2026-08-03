@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react"
 import { Flower2, Sparkles, ArrowRight, Heart } from "lucide-react"
-import { emojiBurst } from "@/lib/confetti-effects"
 
 type Flower = {
   name: string
@@ -78,7 +77,6 @@ export function FlowerMeaning({ onComplete }: { onComplete: () => void }) {
 
   useEffect(() => {
     if (!hasAnimated) {
-      emojiBurst()
       setHasAnimated(true)
     }
   }, [hasAnimated])
@@ -91,7 +89,6 @@ export function FlowerMeaning({ onComplete }: { onComplete: () => void }) {
         setCurrentIndex(currentIndex + 1)
       }, 300)
     } else {
-      emojiBurst()
       onComplete()
     }
   }

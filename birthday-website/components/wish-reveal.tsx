@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { Heart, Sparkles, ArrowRight } from "lucide-react"
-import { emojiBurst } from "@/lib/confetti-effects"
 
 const WISH_LINES = [
   "Gửi em  tuổi mới...,",
@@ -28,7 +27,7 @@ const PHOTOS = [
 const FULL_TEXT = WISH_LINES.join("\n\n")
 
 function celebrate() {
-  emojiBurst()
+  // Không bắn emoji ở đây
 }
 
 export function WishReveal({ name, onComplete }: { name?: string; onComplete?: () => void }) {

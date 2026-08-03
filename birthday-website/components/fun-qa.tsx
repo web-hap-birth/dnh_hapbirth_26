@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { Brain, PartyPopper, ChevronRight, ChevronLeft, ArrowRight } from "lucide-react"
-import { emojiBurst } from "@/lib/confetti-effects"
 
 interface FunQAProps {
   onComplete: () => void
@@ -85,14 +84,12 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
         setSelected(null)
         setShowResult(false)
       } else {
-        emojiBurst()
         onComplete()
       }
     }, 1500)
   }
 
   const handleSkip = () => {
-    emojiBurst()
     onComplete()
   }
 
@@ -113,7 +110,6 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
         {onNext && (
           <button
             onClick={() => {
-              emojiBurst()
               onNext()
             }}
             className="flex items-center gap-1 rounded-full border border-secondary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-secondary backdrop-blur-sm shadow-md transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
@@ -161,7 +157,6 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
         {onNext && (
           <button
             onClick={() => {
-              emojiBurst()
               onNext()
             }}
             className="flex items-center gap-1 rounded-full border border-secondary/30 bg-background/90 px-4 py-2 text-sm font-semibold text-secondary backdrop-blur-sm shadow-md transition hover:border-secondary hover:bg-secondary hover:text-secondary-foreground"
@@ -244,7 +239,6 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
             <button
               onClick={() => {
                 if (currentQ >= QUESTIONS.length - 1) {
-                  emojiBurst()
                   onComplete()
                 } else {
                   setCurrentQ(currentQ + 1)

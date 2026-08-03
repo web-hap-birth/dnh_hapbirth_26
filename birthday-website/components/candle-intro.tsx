@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { Wind, Sparkles } from "lucide-react"
-import { emojiBurst } from "@/lib/confetti-effects"
 
 const CANDLE_COUNT = 17
 
@@ -16,7 +15,6 @@ export function CandleIntro({ onComplete }: { onComplete: () => void }) {
 
   const finish = useCallback(() => {
     setDone(true)
-    emojiBurst()
     const t = setTimeout(onComplete, 1400)
     return () => clearTimeout(t)
   }, [onComplete])
