@@ -3,94 +3,35 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Music, Volume2, VolumeX } from "lucide-react"
 
-// Happy Birthday melody as [note, beats]
-const FREQ: Record<string, number> = {
-  C4: 261.63,
-  D4: 293.66,
-  E4: 329.63,
-  F4: 349.23,
-  G4: 392.0,
-  A4: 440.0,
-  B4: 493.88,
-  C5: 523.25,
-  D5: 587.33,
-  E5: 659.25,
-  F5: 698.46,
-  G5: 783.99,
-}
-
-const MELODY: Array<[string, number]> = [
-  ["G4", 0.75], ["G4", 0.25], ["A4", 1], ["G4", 1], ["C5", 1], ["B4", 2],
-  ["G4", 0.75], ["G4", 0.25], ["A4", 1], ["G4", 1], ["D5", 1], ["C5", 2],
-  ["G4", 0.75], ["G4", 0.25], ["G5", 1], ["E5", 1], ["C5", 1], ["B4", 1], ["A4", 2],
-  ["F5", 0.75], ["F5", 0.25], ["E5", 1], ["C5", 1], ["D5", 1], ["C5", 2],
-]
+const BIRTHDAY_SONG = "/assets/audio/Mùa Thu Cho Em - Trinh - Chang.mp3"
 
 export function MusicPlayer() {
   const [playing, setPlaying] = useState(false)
-  const ctxRef = useRef<AudioContext | null>(null)
-  const timeoutsRef = useRef<number[]>([])
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const stop = useCallback(() => {
-    timeoutsRef.current.forEach((t) => clearTimeout(t))
-    timeoutsRef.current = []
-    setPlaying(false)
-  }, [])
+  useEffect(() => {
+    audioRef.current = new Audio(BIRTHDAY_SONG)
+    audioRef.current.loop = true
+    audioRef.current.volume = 0.4
 
-  const playMelody = useCallback(() => {
-    let ctx = ctxRef.current
-    if (!ctx) {
-      ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)()
-      ctxRef.current = ctx
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause()
+        audioRef.current = null
+      }
     }
-    if (ctx.state === "suspended") ctx.resume()
-
-    const tempo = 0.42 // seconds per beat
-    let when = ctx.currentTime + 0.1
-    const schedule: number[] = []
-
-    const playOnce = (startTime: number) => {
-      let t = startTime
-      MELODY.forEach(([note, beats]) => {
-        const dur = beats * tempo
-        const freq = FREQ[note] ?? 440
-        const osc = ctx!.createOscillator()
-        const gain = ctx!.createGain()
-        osc.type = "triangle"
-        osc.frequency.value = freq
-        gain.gain.setValueAtTime(0.0001, t)
-        gain.gain.exponentialRampToValueAtTime(0.22, t + 0.04)
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.92)
-        osc.connect(gain).connect(ctx!.destination)
-        osc.start(t)
-        osc.stop(t + dur)
-        t += dur
-      })
-      return t
-    }
-
-    const end = playOnce(when)
-    // loop
-    const loopMs = (end - ctx.currentTime) * 1000
-    const id = window.setTimeout(() => {
-      if (ctxRef.current) playMelody()
-    }, loopMs + 800)
-    schedule.push(id)
-    timeoutsRef.current = schedule
-    setPlaying(true)
   }, [])
 
   const toggle = useCallback(() => {
-    if (playing) stop()
-    else playMelody()
-  }, [playing, stop, playMelody])
+    if (!audioRef.current) return
 
-  useEffect(() => {
-    return () => {
-      timeoutsRef.current.forEach((t) => clearTimeout(t))
-      ctxRef.current?.close()
+    if (playing) {
+      audioRef.current.pause()
+    } else {
+      audioRef.current.play().catch(console.error)
     }
-  }, [])
+    setPlaying(!playing)
+  }, [playing])
 
   return (
     <button

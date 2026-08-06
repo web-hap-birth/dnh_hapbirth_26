@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Cake, PartyPopper, Heart, Sparkles, ArrowRight, ArrowLeft } from "lucide-react"
-import { bigCelebration, emojiBurst, starShower } from "@/lib/confetti-effects"
+import Image from "next/image"
+import { bigCelebration, starShower } from "@/lib/confetti-effects"
+
+import loadingCatGif from "@/public/assets/gif/Lettter/loading_cat.gif"
+import celebrationGif from "@/public/assets/gif/right/yayy.jpg"
 
 const WISH_LINES = [
   "Gửi em tuổi mới...,",
@@ -20,7 +24,7 @@ const WISH_LINES = [
 const FULL_TEXT = WISH_LINES.join("\n\n")
 
 function celebrate() {
-  emojiBurst()
+  bigCelebration()
 }
 
 type Phase = "intro" | "wish" | "final"
@@ -28,12 +32,13 @@ type Phase = "intro" | "wish" | "final"
 export function FinalBirthday({ name, onBack }: { name?: string; onBack?: () => void }) {
   const [phase, setPhase] = useState<Phase>("intro")
   const [typed, setTyped] = useState("")
+  const [showCat, setShowCat] = useState(false)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const finishedTyping = typed.length >= FULL_TEXT.length
 
   const burst = useCallback(() => {
-    emojiBurst()
+    bigCelebration()
   }, [])
 
   const handleOpenWish = useCallback(() => {
@@ -43,12 +48,14 @@ export function FinalBirthday({ name, onBack }: { name?: string; onBack?: () => 
 
   useEffect(() => {
     if (phase !== "wish") return
+    setShowCat(true)
     let i = 0
     intervalRef.current = setInterval(() => {
       i += 1
       setTyped(FULL_TEXT.slice(0, i))
       if (i >= FULL_TEXT.length && intervalRef.current) {
         clearInterval(intervalRef.current)
+        setTimeout(() => setShowCat(false), 500)
       }
     }, 28)
     return () => {
@@ -87,7 +94,7 @@ export function FinalBirthday({ name, onBack }: { name?: string; onBack?: () => 
         <div className="flex w-full max-w-md flex-col items-center justify-center text-center animate-pop-in">
           <Sparkles className="mb-6 h-16 w-16 text-primary animate-float" />
           <h2 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-            Lời Chúc Từ Chị 💌
+            Lời Chúc Từ Chị
           </h2>
           <p className="mt-4 text-muted-foreground">
             Em đã sẵn sàng đọc lời chúc từ chị chưa nào?
@@ -135,6 +142,21 @@ export function FinalBirthday({ name, onBack }: { name?: string; onBack?: () => 
             )}
           </div>
 
+          {showCat && !finishedTyping && (
+            <div className="mt-4 flex flex-col items-center gap-2">
+              <div className="relative h-20 w-20 overflow-hidden rounded-xl">
+                <Image
+                  src={loadingCatGif.src}
+                  alt="Loading..."
+                  fill
+                  className="object-cover"
+                  unoptimized
+                />
+              </div>
+              <span className="text-sm text-muted-foreground">Đang viết lời chúc...</span>
+            </div>
+          )}
+
           {finishedTyping && (
             <button
               onClick={() => setPhase("final")}
@@ -176,6 +198,17 @@ export function FinalBirthday({ name, onBack }: { name?: string; onBack?: () => 
           <Cake className="absolute -right-6 -top-2 h-10 w-10 text-secondary animate-gentle-bob sm:h-14 sm:w-14" />
         </div>
 
+        {/* Celebration GIF */}
+        <div className="relative h-32 w-32 overflow-hidden rounded-2xl shadow-xl">
+          <Image
+            src={celebrationGif.src}
+            alt="Chúc mừng"
+            fill
+            className="object-cover"
+            unoptimized
+          />
+        </div>
+
         {name && (
           <p className="font-display text-2xl font-bold text-foreground sm:text-3xl animate-slide-up">
             {name}
@@ -198,11 +231,11 @@ export function FinalBirthday({ name, onBack }: { name?: string; onBack?: () => 
           </button>
           <button
             type="button"
-            onClick={emojiBurst}
+            onClick={bigCelebration}
             className="flex items-center gap-2 rounded-full bg-secondary px-7 py-3 font-semibold text-secondary-foreground shadow-md transition hover:scale-105"
           >
             <PartyPopper className="h-5 w-5" />
-            Bắn emoji
+            Bắn confetti
           </button>
         </div>
       </div>

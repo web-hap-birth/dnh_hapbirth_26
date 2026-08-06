@@ -2,6 +2,32 @@
 
 import { useState } from "react"
 import { Brain, PartyPopper, ChevronRight, ChevronLeft, ArrowRight } from "lucide-react"
+import Image from "next/image"
+
+import rightGif1 from "@/public/assets/gif/right/good.gif"
+import rightGif2 from "@/public/assets/gif/right/cattrend.gif"
+import rightGif3 from "@/public/assets/gif/right/yayy.jpg"
+import rightGif4 from "@/public/assets/gif/right/double_like.gif"
+import rightGif5 from "@/public/assets/gif/right/fire.jpg"
+import rightGif6 from "@/public/assets/gif/right/power.jpg"
+import rightGif7 from "@/public/assets/gif/right/MEO.jpg"
+import rightGif8 from "@/public/assets/gif/right/cute.jpg"
+import wrongGif1 from "@/public/assets/gif/wrong/No.gif"
+import wrongGif2 from "@/public/assets/gif/wrong/khinh.jpg"
+import wrongGif3 from "@/public/assets/gif/wrong/joke.jpg"
+import wrongGif4 from "@/public/assets/gif/wrong/head.jpg"
+import wrongGif5 from "@/public/assets/gif/wrong/noo.jpg"
+import wrongGif6 from "@/public/assets/gif/wrong/bad.gif"
+import wrongGif7 from "@/public/assets/gif/wrong/bat_luc.jpg"
+import wrongGif8 from "@/public/assets/gif/wrong/ok.jpg"
+
+const RIGHT_GIFS = [rightGif1.src, rightGif2.src, rightGif3.src, rightGif4.src, rightGif5.src, rightGif6.src, rightGif7.src, rightGif8.src]
+const WRONG_GIFS = [wrongGif1.src, wrongGif2.src, wrongGif3.src, wrongGif4.src, wrongGif5.src, wrongGif6.src, wrongGif7.src, wrongGif8.src]
+
+const getRandomGif = (isCorrect: boolean) => {
+  const gifs = isCorrect ? RIGHT_GIFS : WRONG_GIFS
+  return gifs[Math.floor(Math.random() * gifs.length)]
+}
 
 interface FunQAProps {
   onComplete: () => void
@@ -9,7 +35,13 @@ interface FunQAProps {
   onNext?: () => void
 }
 
-const QUESTIONS = [
+type Question = {
+  question: string
+  options: string[]
+  correct: number
+}
+
+const QUESTIONS: Question[] = [
   {
     question: "Tổng ba góc trong một tam giác bằng bao nhiêu độ?",
     options: ["90°", "180°", "360°"],
@@ -71,18 +103,25 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
   const [selected, setSelected] = useState<number | null>(null)
   const [showResult, setShowResult] = useState(false)
   const [showWelcome, setShowWelcome] = useState(true)
+  const [showGif, setShowGif] = useState(false)
+  const [randomGif, setRandomGif] = useState("")
 
   const question = QUESTIONS[currentQ]
 
   const handleAnswer = (index: number) => {
+    const isCorrect = index === question.correct
     setSelected(index)
     setShowResult(true)
+    setShowGif(true)
+    setRandomGif(getRandomGif(isCorrect))
 
     setTimeout(() => {
       if (currentQ < QUESTIONS.length - 1) {
         setCurrentQ(currentQ + 1)
         setSelected(null)
         setShowResult(false)
+        setShowGif(false)
+        setRandomGif("")
       } else {
         onComplete()
       }
@@ -123,7 +162,7 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
         <div className="w-full max-w-md text-center animate-pop-in">
           <Brain className="mx-auto mb-6 h-20 w-20 text-primary animate-float" />
           <h2 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-            Hỏi Đáp Vui ✨
+            Hỏi Đáp Vui
           </h2>
           <p className="mt-4 text-muted-foreground">
             Chị có vài câu hỏi nhỏ để kiểm tra kiến thức của em. Trả lời đúng để nhận quà nào!
@@ -173,7 +212,7 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
         <div className="mb-8 animate-bounce-in">
           <Brain className="mx-auto mb-4 h-16 w-16 text-primary" />
           <h2 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-            Hỏi Đáp Vui ✨
+            Hỏi Đáp Vui
           </h2>
           <p className="mt-2 text-muted-foreground">
             Trả lời đúng để nhận quà nào!
@@ -226,11 +265,25 @@ export function FunQA({ onComplete, onBack, onNext }: FunQAProps) {
         </div>
 
         {/* Next button hint */}
-        <div className="mt-6 flex items-center justify-center gap-2 text-muted-foreground">
-          <PartyPopper className="h-5 w-5" />
-          <span className="text-sm">
-            {showResult ? "Tuyệt vời! 🎉" : "Chọn câu trả lời của bạn"}
-          </span>
+        <div className="mt-6 flex flex-col items-center gap-2">
+          {/* GIF feedback */}
+          {showResult && randomGif && (
+            <div className="relative h-28 w-28 overflow-hidden rounded-xl shadow-lg">
+              <Image
+                src={randomGif}
+                alt={selected === question.correct ? "Đúng rồi" : "Sai rồi"}
+                fill
+                className="object-cover"
+                unoptimized
+              />
+            </div>
+          )}
+          <div className="flex items-center justify-center gap-2 text-muted-foreground">
+            <PartyPopper className="h-5 w-5" />
+            <span className="text-sm">
+              {showResult ? "" : "Chọn câu trả lời của bạn"}
+            </span>
+          </div>
         </div>
 
         {/* Action buttons */}

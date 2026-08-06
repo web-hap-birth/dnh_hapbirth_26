@@ -99,7 +99,7 @@ export function MemoryGallery({ onComplete, onBack, onNext }: { onComplete: () =
 
         <div className="flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-accent-foreground shadow">
           <Images className="h-4 w-4" />
-          Album kỷ niệm
+          Lăng Thăng Sài Gòn
         </div>
 
         <p className="text-center text-sm text-muted-foreground">

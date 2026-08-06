@@ -7,7 +7,6 @@ type Flower = {
   name: string
   meaning: string
   color: string
-  emoji: string
   description: string
 }
 
@@ -16,49 +15,42 @@ const FLOWERS: Flower[] = [
     name: "Hồng Đỏ",
     meaning: "Tình yêu nồng cháy",
     color: "#e63946",
-    emoji: "🌹",
     description: "Hoa hồng đỏ tượng trưng cho tình yêu mãnh liệt, đam mê và sự lãng mạn. Gửi tặng hoa hồng đỏ như lời thổ lộ 'Anh/Yêu em hết mực'."
   },
   {
     name: "Hồng Phấn",
     meaning: "Tình yêu dịu dàng",
     color: "#ffb4a2",
-    emoji: "🌸",
     description: "Hoa hồng phấn mang vẻ đẹp nhẹ nhàng, tinh khiết như tình yêu mới chớm nở, ngọt ngào và đáng yêu."
   },
   {
     name: "Hoa Lan",
     meaning: "Sự cao quý",
     color: "#9d4edd",
-    emoji: "🌺",
     description: "Hoa lan tượng trưng cho vẻ đẹp sang trọng, sự thanh lịch và tình yêu hoàn hảo. Lan là biểu tượng của sự cao quý và trí tuệ."
   },
   {
     name: "Hoa Cẩm Chướng",
     meaning: "Tình yêu trong sáng",
     color: "#f72585",
-    emoji: "💐",
     description: "Cẩm chướng mang ý nghĩa về tình yêu trong sáng, sự đắm say và lòng chung thủy. Màu sắc rực rỡ như tuổi 17 đầy sức sống."
   },
   {
     name: "Hoa Sen",
     meaning: "Sự thuần khiết",
     color: "#ff85a1",
-    emoji: "🪷",
     description: "Hoa sen vươn lên từ bùn lầy nhưng vẫn thuần khiết, tượng trưng cho sức mạnh vượt qua nghịch cảnh và giữ được tâm hồn trong sáng."
   },
   {
     name: "Hoa Hướng Dương",
     meaning: "Sự lạc quan",
     color: "#ffd166",
-    emoji: "🌻",
     description: "Hướng dương luôn hướng về ánh mặt trời, tượng trưng cho tinh thần lạc quan, niềm tin và hy vọng. Luôn nhìn về phía tương lai tươi sáng."
   },
   {
     name: "Hoa Baby",
     meaning: "Tình yêu thuần khiết",
     color: "#ffffff",
-    emoji: "🤍",
     description: "Hoa baby trắng nhỏ xinh tượng trưng cho tình yêu thuần khiết, trong sáng và vĩnh cửu. Thường dùng trong các dịp đặc biệt ý nghĩa."
   },
 ]
@@ -146,7 +138,7 @@ export function FlowerMeaning({ onComplete }: { onComplete: () => void }) {
         <div className="relative rounded-3xl border-2 border-border bg-card/80 p-6 shadow-xl backdrop-blur-sm sm:p-8">
           {/* Flower header */}
           <div className="mb-6 flex flex-col items-center text-center">
-            <span className="mb-4 text-7xl">{currentFlower.emoji}</span>
+            <Flower2 className="h-16 w-16" style={{ color: currentFlower.color }} />
             <h3
               className="mb-2 font-display text-2xl font-extrabold sm:text-3xl"
               style={{ color: currentFlower.color }}

@@ -3,6 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { Heart, Sparkles, ArrowRight } from "lucide-react"
+import { bigCelebration } from "@/lib/confetti-effects"
+
+import loadingCatGif from "@/public/assets/gif/Lettter/loading_cat.gif"
+import letterGif from "@/public/assets/gif/Lettter/letter.jpg"
 
 const WISH_LINES = [
   "Gửi em  tuổi mới...,",
@@ -33,6 +37,7 @@ function celebrate() {
 export function WishReveal({ name, onComplete }: { name?: string; onComplete?: () => void }) {
   const [open, setOpen] = useState(false)
   const [typed, setTyped] = useState("")
+  const [showCat, setShowCat] = useState(false)
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const finishedTyping = typed.length >= FULL_TEXT.length
@@ -45,12 +50,14 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
 
   useEffect(() => {
     if (!open) return
+    setShowCat(true)
     let i = 0
     intervalRef.current = setInterval(() => {
       i += 1
       setTyped(FULL_TEXT.slice(0, i))
       if (i >= FULL_TEXT.length && intervalRef.current) {
         clearInterval(intervalRef.current)
+        setTimeout(() => setShowCat(false), 500)
       }
     }, 28)
     return () => {
@@ -61,6 +68,15 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
   if (!open) {
     return (
       <div className="flex flex-col items-center gap-6 text-center animate-pop-in">
+        <div className="relative h-40 w-40 overflow-hidden rounded-2xl shadow-xl">
+          <Image
+            src={letterGif.src}
+            alt="Nhận thư"
+            fill
+            className="object-cover"
+            unoptimized
+          />
+        </div>
         <p className="text-lg font-medium text-muted-foreground text-balance">
           Em đã sẵn sàng đọc lời chúc từ chị chưa nào?
         </p>
@@ -78,6 +94,22 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
 
   return (
     <div className="flex flex-col items-center gap-10 animate-pop-in">
+      {/* Loading cat while typing */}
+      {showCat && !finishedTyping && (
+        <div className="flex flex-col items-center gap-2">
+          <div className="relative h-24 w-24 overflow-hidden rounded-xl shadow-lg">
+            <Image
+              src={loadingCatGif.src}
+              alt="Đang viết..."
+              fill
+              className="object-cover"
+              unoptimized
+            />
+          </div>
+          <span className="text-sm text-muted-foreground">Đang viết lời chúc...</span>
+        </div>
+      )}
+
       {/* Handwritten letter */}
       <div className="w-full rounded-3xl bg-card p-6 shadow-xl ring-1 ring-border sm:p-10">
         <div className="mb-6 flex items-center justify-center gap-2">
@@ -101,7 +133,7 @@ export function WishReveal({ name, onComplete }: { name?: string; onComplete?: (
       {/* Photo album */}
       <div className="w-full">
         <h2 className="mb-6 text-center font-display text-2xl font-bold text-foreground">
-          Album kỷ niệm
+          Lăng Thăng Sài Gòn
         </h2>
         <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
           {PHOTOS.map((photo, i) => (

@@ -2,6 +2,24 @@
 
 import { useState } from "react"
 import { Heart, Sparkles, Lock, ArrowRight, RotateCcw, PartyPopper, Trophy, Zap, ArrowLeft } from "lucide-react"
+import Image from "next/image"
+
+import rightGif1 from "@/public/assets/gif/right/good.gif"
+import rightGif2 from "@/public/assets/gif/right/cattrend.gif"
+import rightGif3 from "@/public/assets/gif/right/yayy.jpg"
+import rightGif4 from "@/public/assets/gif/right/double_like.gif"
+import rightGif5 from "@/public/assets/gif/right/fire.jpg"
+import rightGif6 from "@/public/assets/gif/right/power.jpg"
+import rightGif7 from "@/public/assets/gif/right/MEO.jpg"
+import rightGif8 from "@/public/assets/gif/right/cute.jpg"
+import wrongGif1 from "@/public/assets/gif/wrong/No.gif"
+import wrongGif2 from "@/public/assets/gif/wrong/khinh.jpg"
+import wrongGif3 from "@/public/assets/gif/wrong/joke.jpg"
+import wrongGif4 from "@/public/assets/gif/wrong/head.jpg"
+import wrongGif5 from "@/public/assets/gif/wrong/noo.jpg"
+import wrongGif6 from "@/public/assets/gif/wrong/bad.gif"
+import wrongGif7 from "@/public/assets/gif/wrong/bat_luc.jpg"
+import wrongGif8 from "@/public/assets/gif/wrong/ok.jpg"
 
 type Question = {
   question: string
@@ -9,6 +27,8 @@ type Question = {
   correct: number
   wrongHint: string
   funFact?: string
+  rightGif: string
+  wrongGif: string
 }
 
 const QUESTIONS: Question[] = [
@@ -22,7 +42,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 1,
     wrongHint: "Sai rồi! Tuổi 17 phải là món thập cẩm đầy topping, đủ màu sắc như cuộc sống tuổi này!",
-    funFact: "🍲 Chính xác! Tuổi 17 là phiên bản 'full topping' của thanh xuân."
+    funFact: "Chính xác! Tuổi 17 là phiên bản 'full topping' của thanh xuân.",
+    rightGif: rightGif1.src,
+    wrongGif: wrongGif1.src
   },
 
   {
@@ -35,7 +57,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 2,
     wrongHint: "Sai rồi! Sinh nhật là phải nhận thật nhiều lời chúc trước chứ!",
-    funFact: "🎂 Mong hôm nay em sẽ nhận được thật nhiều điều tốt đẹp!"
+    funFact: "Mong hôm nay em sẽ nhận được thật nhiều điều tốt đẹp!",
+    rightGif: rightGif2.src,
+    wrongGif: wrongGif2.src
   },
 
   {
@@ -48,7 +72,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 3,
     wrongHint: "Sai! Dù làm gì thì nụ cười hôm nay vẫn là quan trọng nhất!",
-    funFact: "😊 Nụ cười của nhân vật chính luôn là đẹp nhất!"
+    funFact: "Nụ cười của nhân vật chính luôn là đẹp nhất!",
+    rightGif: rightGif3.src,
+    wrongGif: wrongGif3.src
   },
 
   {
@@ -61,7 +87,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 3,
     wrongHint: "Sai rồi! Tuổi 17 rực rỡ nên màu nào cũng hợp!",
-    funFact: "🌈 Mong tuổi 17 của em sẽ đầy màu sắc."
+    funFact: "Mong tuổi 17 của em sẽ đầy màu sắc.",
+    rightGif: rightGif4.src,
+    wrongGif: wrongGif4.src
   },
 
   {
@@ -74,7 +102,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 3,
     wrongHint: "Sai! Sinh nhật thì phải nhận full buff chứ!",
-    funFact: "✨ Chúc em nhận đủ may mắn, sức khỏe và hạnh phúc!"
+    funFact: "Chúc em nhận đủ may mắn, sức khỏe và hạnh phúc!",
+    rightGif: rightGif5.src,
+    wrongGif: wrongGif5.src
   },
 
   {
@@ -87,7 +117,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 2,
     wrongHint: "Sai rồi! Điều tuyệt nhất là được ăn cùng những người mình yêu quý.",
-    funFact: "🎉 Kỷ niệm đẹp luôn ngon hơn cả bánh kem."
+    funFact: "Kỷ niệm đẹp luôn ngon hơn cả bánh kem.",
+    rightGif: rightGif6.src,
+    wrongGif: wrongGif6.src
   },
 
   {
@@ -95,12 +127,14 @@ const QUESTIONS: Question[] = [
     options: [
       "ChatGPT",
       "Người tặng quà",
-      "Em ❤️",
+      "Em",
       "Chiếc bánh kem"
     ],
     correct: 2,
     wrongHint: "Sai rồi! Hôm nay spotlight thuộc về em!",
-    funFact: "👑 Chính xác! Hôm nay em là nhân vật chính."
+    funFact: "Chính xác! Hôm nay em là nhân vật chính.",
+    rightGif: rightGif7.src,
+    wrongGif: wrongGif7.src
   },
 
   {
@@ -113,7 +147,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 3,
     wrongHint: "Sai rồi! Tất nhiên là phải có tất cả!",
-    funFact: "💖 Chúc em tuổi 17 luôn vui vẻ, mạnh khỏe và mọi điều mong muốn đều thành hiện thực!"
+    funFact: "Chúc em tuổi 17 luôn vui vẻ, mạnh khỏe và mọi điều mong muốn đều thành hiện thực!",
+    rightGif: rightGif8.src,
+    wrongGif: wrongGif8.src
   },
 
   {
@@ -126,7 +162,9 @@ const QUESTIONS: Question[] = [
     ],
     correct: 2,
     wrongHint: "Sai rồi! Chỉ cần hôm nay là sinh nhật em thì đã xứng đáng rồi!",
-    funFact: "🎁 Chúc mừng! Món quà phía sau chính là dành cho em."
+    funFact: "Chúc mừng! Món quà phía sau chính là dành cho em.",
+    rightGif: rightGif1.src,
+    wrongGif: wrongGif2.src
   }
 ];
 
@@ -140,6 +178,7 @@ export function Challenge({ onComplete, onBack, onNext }: { onComplete: () => vo
   const [wrong, setWrong] = useState(false)
   const [showFunFact, setShowFunFact] = useState(false)
   const [score, setScore] = useState(0)
+  const [showGif, setShowGif] = useState(false)
 
   const q = QUESTIONS[step]
   const total = QUESTIONS.length
@@ -147,12 +186,14 @@ export function Challenge({ onComplete, onBack, onNext }: { onComplete: () => vo
   function handleSelect(i: number) {
     setSelected(i)
     setShowFunFact(false)
+    setShowGif(false)
     if (i === q.correct) {
       setWrong(false)
       setScore((s) => s + 1)
     } else {
       setWrong(true)
     }
+    setShowGif(true)
   }
 
   function handleNext() {
@@ -182,12 +223,14 @@ export function Challenge({ onComplete, onBack, onNext }: { onComplete: () => vo
     setSelected(null)
     setWrong(false)
     setShowFunFact(false)
+    setShowGif(false)
   }
 
   function reset() {
     setSelected(null)
     setWrong(false)
     setShowFunFact(false)
+    setShowGif(false)
   }
 
   return (
@@ -303,9 +346,6 @@ export function Challenge({ onComplete, onBack, onNext }: { onComplete: () => vo
               {isSelected && isCorrect && (
                 <Sparkles className="h-6 w-6 animate-bounce text-white" />
               )}
-              {isSelected && !isCorrect && (
-                <span className="text-xl">😢</span>
-              )}
             </button>
           )
         })}
@@ -322,9 +362,22 @@ export function Challenge({ onComplete, onBack, onNext }: { onComplete: () => vo
 
       {/* Feedback */}
       <div className="mt-6 min-h-[2.5rem]">
+        {showGif && (
+          <div className="flex justify-center">
+            <div className="relative h-28 w-28 overflow-hidden rounded-xl shadow-lg">
+              <Image
+                src={wrong ? q.wrongGif : q.rightGif}
+                alt={wrong ? "Sai rồi" : "Đúng rồi"}
+                fill
+                className="object-cover"
+                unoptimized
+              />
+            </div>
+          </div>
+        )}
         {wrong && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
-            <span className="text-pretty">😄 {q.wrongHint}</span>
+          <div className="mt-2 flex items-center justify-between gap-3 rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+            {q.wrongHint}
             <button
               type="button"
               onClick={reset}

@@ -10,10 +10,10 @@ interface GuessGiftProps {
 }
 
 const OPTIONS = [
-  { id: 1, label: "🎂 Bánh sinh nhật", emoji: "🎂" },
-  { id: 2, label: "💐 Bó hoa", emoji: "💐" },
-  { id: 3, label: "💝 Thơ tình", emoji: "💝" },
-  { id: 4, label: "🎁 Quà bí mật", emoji: "🎁" },
+  { id: 1, label: "Bánh sinh nhật" },
+  { id: 2, label: "Bó hoa" },
+  { id: 3, label: "Thơ tình" },
+  { id: 4, label: "Quà bí mật" },
 ]
 
 export function GuessGift({ onComplete, onBack, onNext }: GuessGiftProps) {
@@ -71,7 +71,7 @@ export function GuessGift({ onComplete, onBack, onNext }: GuessGiftProps) {
         <div className="mb-8 animate-bounce-in">
           <Gift className="mx-auto mb-4 h-16 w-16 text-primary animate-bounce" />
           <h2 className="font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-            🎁 Đoán Quà!
+            Đoán Quà!
           </h2>
           <p className="mt-2 text-muted-foreground">
             Chị tặng em món quà gì nhỉ?
@@ -121,7 +121,7 @@ export function GuessGift({ onComplete, onBack, onNext }: GuessGiftProps) {
           <div className="animate-bounce-in space-y-4">
             <div className="rounded-2xl border-2 border-primary bg-primary/10 p-4">
               <p className="font-display text-lg font-bold text-primary">
-                🎉 Đáp án đúng! Món quà của em là... một món quà bí mật đáng yêu!
+                Đáp án đúng! Món quà của em là... một món quà bí mật đáng yêu!
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 (Và em sẽ được khám phá nó khi hoàn thành thử thách cuối cùng nha!)
