@@ -17,8 +17,8 @@ const WISH_LINES = [
   "Chúc em luôn mạnh mẽ trên con đường học tập, luôn giữ được đam mê và nhiệt huyết với những gì mình yêu thích.",
   "Chúc em sớm gặp được những người bạn chân thành, và một ngày nào đó sẽ có người yêu thương em hết mực, trân trọng em như em xứng đáng được nhận.",
   "Chúc em luôn khỏe mạnh, luôn được bao bọc bởi những người yêu thương, và luôn tìm thấy niềm vui trong những điều giản dị nhất của cuộc sống.",
-  "Dù mai này có ra sao, hy vọng em sẽ luôn thật hạnh phúc, thật bình yên và thật rạng rỡ. Em chính là món quà quý giá ...",
-  "Chúc em có  một ngày sinh nhật thật ấm áp, thật ngọt ngào và tràn đầy yêu thương! Yêu em rất nhiều!",
+  "Dù mai này có ra sao, hy vọng em sẽ luôn thật hạnh phúc, thật bình yên và thật rạng rỡ. Em chính là món quà quý giá mà thế giới đã mang đến .",
+  "Chúc em có  một ngày sinh nhật thật ấm áp, thật ngọt ngào và tràn đầy yêu thương! ",
 ]
 
 const PHOTOS = [
