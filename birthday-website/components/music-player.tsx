@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Music, Volume2, VolumeX } from "lucide-react"
 
-const BIRTHDAY_SONG = "/assets/audio/Mùa Thu Cho Em - Trinh - Chang.mp3"
+const BIRTHDAY_SONG = "/assets/audio/Tamsu.mp3"
 
 export function MusicPlayer() {
   const [playing, setPlaying] = useState(false)
